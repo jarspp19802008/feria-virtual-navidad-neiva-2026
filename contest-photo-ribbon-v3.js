@@ -41,7 +41,7 @@
   section.innerHTML = `
     <div class="cf-shell">
       <header class="cf-heading">
-        <div class="cf-title-block"><p class="cf-eyebrow"><span aria-hidden="true">✦</span> Neiva · 2026</p><h2 id="contest-ribbon-title">Finalistas<br><span>Vitrinas y mostradores</span></h2><p class="cf-description">Conoce las propuestas destacadas de los comercios de nuestra ciudad.</p></div>
+        <div class="cf-title-block"><p class="cf-eyebrow"><span aria-hidden="true">✦</span> Acciones por una Navidad Mágica y en Paz 2026</p><h2 id="contest-ribbon-title">A continuación presentamos a nuestros <span>25 finalistas</span></h2></div>
       </header>
       <div class="cf-toolbar"><div class="cf-summary"><strong>25</strong><span>comercios finalistas</span></div>
         <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Busca un comercio..." autocomplete="off"></label>
