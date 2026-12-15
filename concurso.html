@@ -18,8 +18,8 @@
 @media(max-width:620px){.finalists-hero{grid-template-columns:minmax(0,1fr) 108px;gap:8px;min-height:260px;padding:28px 24px;background-position:center}.finalists-hero .eyebrow{font-size:9px;letter-spacing:.09em;line-height:1.4}.finalists-hero h1{font-size:clamp(25px,6.2vw,34px);line-height:1.08}.family-emblem{width:104px}}
 </style>
 <style>.btn{border:0;border-radius:999px;padding:11px 17px;background:var(--green);color:white;font:700 13px Manrope,Arial;cursor:pointer}.btn:hover{background:var(--green-dark)}.intro{font-size:13px;color:var(--muted);line-height:1.6;max-width:760px}.form-panel{padding:18px;border:1px solid var(--border);border-radius:17px;background:var(--paper);box-shadow:0 8px 24px #20332a0c}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.form-grid label{display:flex;flex-direction:column;gap:6px;color:var(--green-dark);font-size:12px;font-weight:700}.form-grid .wide{grid-column:1/-1}.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:white;color:#20332a;font:13px Manrope,Arial}.form-grid textarea{min-height:90px;resize:vertical}.consent{display:flex;gap:8px;align-items:flex-start;margin:15px 0;color:var(--muted);font-size:12px;line-height:1.5}.consent input{margin-top:3px}.form-panel .empty{padding:12px}.hidden{display:none!important}@media(max-width:620px){.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.form-panel{padding:14px}.directory.enrollment .toolbar{align-items:flex-start}}</style>
-<link rel="stylesheet" href="./verified-interactions.css?v=1"><link rel="stylesheet" href="./contest-photo-ribbon-v3.css?v=finalistas-pagina-enfoque-20261214"></head>
-<body>
+<link rel="stylesheet" href="./verified-interactions.css?v=1"><link rel="stylesheet" href="./contest-photo-ribbon-v3.css?v=finalistas-portada-main-20261214"></head>
+<body class="finalists-only">
 <main class="wrap">
   <header class="top"><a class="brand" href="./">✦ Feria Navideña de Neiva · 2026</a><a class="back" href="./">← Volver a la feria comercial</a></header>
   <section class="hero finalists-hero"><div><div class="eyebrow">✦ ACCIONES POR UNA NAVIDAD MÁGICA Y EN PAZ 2026</div><h1>A continuación presentamos<br>a nuestros <span>25 finalistas</span></h1></div><img class="family-emblem" src="./assets/neiva-nuestra-familia-original.jpeg" alt="Neiva nuestra familia, con la burbuja y el logo de la Alcaldía de Neiva"></section>
@@ -61,5 +61,5 @@ contestIntegrity.mount('votingAccess');
 db.ref('approvedShops/_contestEntries').on('value',snapshot=>{entries=[];snapshot.forEach(child=>{entries.push({id:child.key,...child.val()})});contestIntegrity.setStores(entries.map(entry=>entry.shopId||'contest-'+entry.id));render()},error=>{document.getElementById('status').textContent='No se pudo cargar el concurso: '+error.message});
 contestIntegrity.start();
 </script>
-<script src="./contest-photo-ribbon-v3.js?v=finalistas-pagina-enfoque-20261214"></script></body>
+<script src="./contest-photo-ribbon-v3.js?v=finalistas-portada-main-20261214"></script></body>
 </html>
