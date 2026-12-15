@@ -61,5 +61,5 @@ contestIntegrity.mount('votingAccess');
 db.ref('approvedShops/_contestEntries').on('value',snapshot=>{entries=[];snapshot.forEach(child=>{entries.push({id:child.key,...child.val()})});contestIntegrity.setStores(entries.map(entry=>entry.shopId||'contest-'+entry.id));render()},error=>{document.getElementById('status').textContent='No se pudo cargar el concurso: '+error.message});
 contestIntegrity.start();
 </script>
-<script src="./contest-photo-ribbon-v3.js?v=finalistas-portada-main-20261214"></script></body>
+<script src="./contest-photo-ribbon-v3.js?v=top25-visible-home-20261214"></script></body>
 </html>
