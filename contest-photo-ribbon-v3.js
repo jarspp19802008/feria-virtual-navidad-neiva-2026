@@ -114,7 +114,7 @@
     if (typeof dialog.showModal === 'function') dialog.showModal();
   }
   search.addEventListener('input',render);
-  grid.addEventListener('click',event=>{const zoom=event.target.closest('[data-zoom-photo]');if(zoom){openLightbox(zoom.dataset.zoomPhoto,zoom.querySelector('img')?.alt||zoom.getAttribute('aria-label')||'Fotografía ampliada');return;}const button=event.target.closest('[data-finalist]');if(!button)return;const item=finalists.find(value=>value.name===button.dataset.finalist);if(item)renderPhotos(item);});
+  grid.addEventListener('click',event=>{const zoom=event.target.closest('[data-zoom-photo]');if(zoom){openLightbox(zoom.dataset.zoomPhoto,zoom.getAttribute('alt')||zoom.querySelector('img')?.alt||zoom.getAttribute('aria-label')||'Fotografía ampliada');return;}const button=event.target.closest('[data-finalist]');if(!button)return;const item=finalists.find(value=>value.name===button.dataset.finalist);if(item)renderPhotos(item);});
   section.querySelector('.cf-close').addEventListener('click',()=>dialog.close());
   lightboxImage.addEventListener('click',closeLightbox);
   lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
