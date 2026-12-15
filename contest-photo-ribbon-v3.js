@@ -52,7 +52,7 @@
       <p class="cf-status" role="status" aria-live="polite"></p>
     </div>
     <dialog class="cf-dialog" aria-labelledby="cf-dialog-title"><div class="cf-dialog-head"><div><span class="cf-dialog-kicker"></span><h3 id="cf-dialog-title"></h3></div><button type="button" class="cf-close" aria-label="Cerrar galería">×</button></div><div class="cf-dialog-gallery"></div></dialog><dialog class="cf-lightbox" aria-label="Fotografía ampliada"><img class="cf-lightbox-image" alt=""><span class="cf-lightbox-hint">Pulsa la imagen para cerrar</span></dialog>`;
-  if (!document.body.classList.contains('finalists-only')) section.querySelector('.cf-heading').style.setProperty('display','flex','important');
+  if (!document.body.classList.contains('finalists-only')) section.querySelector('.cf-heading').style.setProperty('display','grid','important');
   if (anchor.id === 'feria') anchor.before(section); else anchor.after(section);
 
   const grid = section.querySelector('.cf-grid');
