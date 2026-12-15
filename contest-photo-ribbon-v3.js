@@ -1,4 +1,4 @@
-/* Galería curada de los 25 finalistas, organizada por grupo de evaluación. */
+/* Galería curada de los 25 finalistas en una sola relación continua. */
 (() => {
   'use strict';
   const anchor = document.querySelector('#feria') || document.querySelector('main .hero');
@@ -8,7 +8,7 @@
     {group:1,name:'CASA ROLDAN',aliases:['JOSE LUIS ROLDAN']},
     {group:1,name:'MOTO SPORT CONCESIONARIA SAS',aliases:['MOTO SPORT']},
     {group:1,name:'PIÑATERÍA FESTY GLOBOS',aliases:['FESTY GLOBOS']},
-    {group:1,name:'HOTEL LA SÉPTIMA VIP',aliases:['HOTEL VIP LA SEPTIMA','HOTEL LA SEPTIMA VIP']},
+    {group:1,name:'ALCAVA CASUAL CLOTHE',aliases:['ALCAVA']},
     {group:1,name:'RONIN COFFEE',aliases:['RONIN COFFEE ALTICO']},
     {group:2,name:'MAURICIO CASTELLANOS ESTILISTA Y DISEÑADOR',aliases:['MAURICIO CASTELLANOS']},
     {group:2,name:'SAMARA NOVIAS Y QUINCES',aliases:['SAMARA']},
@@ -32,6 +32,7 @@
     {group:5,name:'BISONTE & JEIBICI',aliases:['BISONTE JEIBICI']}
   ];
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+  finalists.sort((a,b)=>normalize(a.name).localeCompare(normalize(b.name),'es'));
   const aliases = new Map();
   finalists.forEach(item => [item.name,...item.aliases].forEach(value => aliases.set(normalize(value),item)));
   const section = document.createElement('section');
@@ -41,17 +42,16 @@
   section.innerHTML = `
     <div class="cf-shell">
       <header class="cf-heading">
-        <div><p class="cf-eyebrow">El talento de nuestros comerciantes · Neiva 2026</p><h2 id="contest-ribbon-title">Conoce a los 25 finalistas</h2><p class="cf-description">Recorre las propuestas destacadas por los cinco grupos de jurados y abre cada ficha para ver todas sus fotos.</p></div>
+        <div><p class="cf-eyebrow">El talento de nuestros comerciantes · Neiva 2026</p><h2 id="contest-ribbon-title">Conoce a los 25 finalistas</h2><p class="cf-description">Explora las vitrinas destacadas y abre cada ficha para ver todas las fotos de su participación.</p></div>
         <a class="cf-all-link" href="./concurso.html">Ver todos los comercios del concurso <span aria-hidden="true">→</span></a>
       </header>
-      <div class="cf-summary" aria-label="Resumen de finalistas"><span><strong>25</strong> finalistas</span><i aria-hidden="true"></i><span><strong>5</strong> grupos de evaluación</span></div>
+      <div class="cf-summary" aria-label="Resumen de finalistas"><span><strong>25</strong> comercios finalistas</span></div>
       <div class="cf-controls">
-        <div class="cf-filters" role="group" aria-label="Filtrar finalistas por grupo"><button type="button" class="cf-filter is-active" data-group="all" aria-pressed="true">Todos</button>${[1,2,3,4,5].map(group=>`<button type="button" class="cf-filter" data-group="${group}" aria-pressed="false">Grupo ${group}</button>`).join('')}</div>
         <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Buscar comercio…" autocomplete="off"></label>
       </div>
       <p class="cf-count" aria-live="polite"></p>
       <div class="cf-grid" role="list"></div>
-      <p class="cf-empty" hidden>No encontramos finalistas con ese nombre o grupo. Prueba con otro filtro.</p>
+      <p class="cf-empty" hidden>No encontramos comercios con ese nombre. Prueba otra búsqueda.</p>
       <p class="cf-status" role="status" aria-live="polite"></p>
     </div>
     <dialog class="cf-dialog" aria-labelledby="cf-dialog-title"><div class="cf-dialog-head"><div><span class="cf-dialog-kicker"></span><h3 id="cf-dialog-title"></h3></div><button type="button" class="cf-close" aria-label="Cerrar galería">×</button></div><div class="cf-dialog-gallery"></div></dialog>`;
@@ -73,18 +73,17 @@
       return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
     } catch { return ''; }
   };
-  let activeGroup = 'all';
   let records = new Map();
 
   function render() {
     const query = normalize(search.value);
-    const visible = finalists.filter(item => (activeGroup === 'all' || item.group === Number(activeGroup)) && (!query || normalize(`${item.name} ${item.aliases.join(' ')}`).includes(query)));
+    const visible = finalists.filter(item => !query || normalize(`${item.name} ${item.aliases.join(' ')}`).includes(query));
     grid.replaceChildren();
     visible.forEach(item => {
       const record = records.get(item) || {photos:[],category:''};
       const card = document.createElement('article'); card.className = 'cf-card'; card.setAttribute('role','listitem');
       const cover = document.createElement('div'); cover.className = 'cf-cover';
-      const badge = document.createElement('span'); badge.className = 'cf-badge'; badge.textContent = `Finalista · Grupo ${item.group}`; cover.append(badge);
+      const badge = document.createElement('span'); badge.className = 'cf-badge'; badge.textContent = 'Finalista'; cover.append(badge);
       if (record.photos.length) {
         const image = document.createElement('img'); image.src = window.FeriaPhotos ? window.FeriaPhotos.thumb(record.photos[0]) : record.photos[0]; image.alt = `Vitrina o mostrador de ${item.name}`; image.loading = 'lazy'; image.decoding = 'async';
         image.addEventListener('error',()=>{cover.classList.add('cf-no-photo');image.remove();},{once:true}); cover.append(image);
@@ -93,20 +92,20 @@
         cover.classList.add('cf-no-photo'); const pending = document.createElement('span'); pending.className = 'cf-photo-pending'; pending.textContent = 'Fotos en preparación'; cover.append(pending);
       }
       const body = document.createElement('div'); body.className = 'cf-card-body';
-      const meta = document.createElement('div'); meta.className = 'cf-card-meta'; meta.textContent = record.category || `Grupo ${item.group}`;
+      const meta = document.createElement('div'); meta.className = 'cf-card-meta'; meta.textContent = record.category || 'Comercio participante';
       const title = document.createElement('h3'); title.textContent = item.name;
       const action = document.createElement('button'); action.type = 'button'; action.className = 'cf-view'; action.dataset.finalist = item.name; action.disabled = !record.photos.length; action.textContent = record.photos.length ? `Ver galería · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'} →` : 'Fotos próximamente';
       body.append(meta,title,action); card.append(cover,body); grid.append(card);
     });
     const photosReady = visible.filter(item=>(records.get(item)?.photos.length||0)>0).length;
-    count.textContent = query || activeGroup !== 'all' ? `${visible.length} de 25 finalistas · ${photosReady} con fotos` : `25 finalistas · ${photosReady} galerías disponibles`;
+    count.textContent = query ? `${visible.length} de 25 finalistas · ${photosReady} con fotos` : `25 finalistas · ${photosReady} galerías disponibles`;
     empty.hidden = visible.length > 0;
   }
 
   function renderPhotos(item) {
     const record = records.get(item) || {photos:[]};
     dialogTitle.textContent = item.name;
-    dialogKicker.textContent = `Finalista · Grupo ${item.group} · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'}`;
+    dialogKicker.textContent = `Comercio finalista · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'}`;
     dialogGallery.replaceChildren();
     record.photos.forEach((url,index)=>{
       const link = document.createElement('a'); link.href = url; link.target='_blank'; link.rel='noopener noreferrer'; link.className='cf-dialog-photo';
@@ -115,12 +114,6 @@
     });
     if (typeof dialog.showModal === 'function') dialog.showModal();
   }
-  section.querySelector('.cf-filters').addEventListener('click',event=>{
-    const button = event.target.closest('[data-group]'); if (!button) return;
-    activeGroup = button.dataset.group;
-    section.querySelectorAll('.cf-filter').forEach(filter=>{const selected=filter===button;filter.classList.toggle('is-active',selected);filter.setAttribute('aria-pressed',String(selected));});
-    render();
-  });
   search.addEventListener('input',render);
   grid.addEventListener('click',event=>{const button=event.target.closest('[data-finalist]');if(!button)return;const item=finalists.find(value=>value.name===button.dataset.finalist);if(item)renderPhotos(item);});
   section.querySelector('.cf-close').addEventListener('click',()=>dialog.close());
