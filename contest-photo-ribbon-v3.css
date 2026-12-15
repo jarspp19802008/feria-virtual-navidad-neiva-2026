@@ -64,4 +64,4 @@
 @media(prefers-reduced-motion:reduce){#contest-photo-ribbon .cf-card,#contest-photo-ribbon .cf-cover img,#contest-photo-ribbon .cf-all-link{transition:none}}
 #contest-photo-ribbon .cf-heading:after{content:none}#contest-photo-ribbon .cf-title-block{position:relative;z-index:1;max-width:min(820px,calc(100% - 190px))}#contest-photo-ribbon .cf-family-image{position:absolute;z-index:1;right:clamp(28px,6vw,82px);top:50%;width:clamp(128px,15vw,176px);height:auto;aspect-ratio:1;object-fit:contain;transform:translateY(-50%);border-radius:50%;filter:drop-shadow(0 8px 18px #17000870)}@media(max-width:650px){#contest-photo-ribbon .cf-title-block{max-width:calc(100% - 92px)}#contest-photo-ribbon .cf-family-image{right:12px;top:18px;width:78px;transform:none}}
 
-#contest-photo-ribbon .cf-heading{display:none!important}
+body.finalists-only #contest-photo-ribbon .cf-heading{display:none!important}
