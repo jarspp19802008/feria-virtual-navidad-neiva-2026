@@ -66,8 +66,6 @@
 
 body.finalists-only #contest-photo-ribbon .cf-heading{display:none!important}
 
-/* Encabezado de finalistas: fondo limpio y columnas separadas para evitar que el distintivo invada el titular. */
-#contest-photo-ribbon .cf-heading{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(128px,15vw,176px)!important;align-items:center!important;gap:24px!important;background-image:linear-gradient(115deg,#0e4536,#1c6248)!important}
-#contest-photo-ribbon .cf-title-block{max-width:100%!important;min-width:0}
-#contest-photo-ribbon .cf-family-image{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;transform:none!important;border-radius:50%;filter:drop-shadow(0 8px 18px #071e1826)}
-@media(max-width:650px){#contest-photo-ribbon .cf-heading{grid-template-columns:minmax(0,1fr) 78px!important;gap:12px!important;padding:25px 18px!important}#contest-photo-ribbon .cf-title-block{max-width:100%!important}#contest-photo-ribbon .cf-family-image{position:static!important;width:78px!important;align-self:start}}
+/* Ajuste solicitado: mantener la composición original y reducir solo el titular. */
+#contest-photo-ribbon h2{font-size:clamp(28px,4vw,48px)}
+@media(max-width:650px){#contest-photo-ribbon h2{font-size:clamp(21px,5vw,28px)}}
