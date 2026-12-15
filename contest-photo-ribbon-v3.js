@@ -41,10 +41,9 @@
   section.innerHTML = `
     <div class="cf-shell">
       <header class="cf-heading">
-        <div class="cf-title-block"><p class="cf-eyebrow">Neiva · Talento local 2026</p><h2 id="contest-ribbon-title">25 vitrinas finalistas.<br><span>Una ciudad que inspira.</span></h2><p class="cf-description">Descubre las propuestas que llenan de creatividad las calles de Neiva. Explora cada comercio y sus fotografías.</p></div>
-        <a class="cf-all-link" href="./concurso.html">Conoce el concurso <span aria-hidden="true">→</span></a>
+        <div class="cf-title-block"><p class="cf-eyebrow"><span aria-hidden="true">✦</span> Neiva · 2026</p><h2 id="contest-ribbon-title">Finalistas<br><span>Vitrinas y mostradores</span></h2><p class="cf-description">Conoce las propuestas destacadas de los comercios de nuestra ciudad.</p></div>
       </header>
-      <div class="cf-toolbar"><div class="cf-summary"><strong>25</strong><span>comercios finalistas</span><i aria-hidden="true"></i><span>una sola galería</span></div>
+      <div class="cf-toolbar"><div class="cf-summary"><strong>25</strong><span>comercios finalistas</span></div>
         <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Busca un comercio..." autocomplete="off"></label>
       </div>
       <p class="cf-count" aria-live="polite"></p><div class="cf-grid" role="list"></div>
@@ -95,7 +94,7 @@
       const location = document.createElement('p'); location.className='cf-address'; location.textContent = `📍 ${item.address}`; body.append(meta,title,location,action); card.append(cover,body); grid.append(card);
     });
     const photosReady = visible.filter(item=>(records.get(item)?.photos.length||0)>0).length;
-    count.textContent = query ? `${visible.length} de 25 finalistas` : `Mostrando ${visible.length} finalistas · ${photosReady} galerías con fotografías`;
+    count.textContent = query ? `${visible.length} finalistas` : `${photosReady} propuestas para descubrir`;
     empty.hidden = visible.length > 0;
   }
 
