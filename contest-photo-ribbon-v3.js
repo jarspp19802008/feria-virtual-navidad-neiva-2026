@@ -42,7 +42,7 @@
     <div class="cf-shell">
       <header class="cf-heading">
         <div class="cf-title-block"><p class="cf-eyebrow"><span aria-hidden="true">✦</span> Acciones por una Navidad Mágica y en Paz 2026</p><h2 id="contest-ribbon-title">A continuación presentamos a nuestros <span>25 finalistas</span></h2></div>
-        <div class="cf-award-art" aria-hidden="true"><svg viewBox="0 0 220 220" role="presentation"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M62 166C37 147 29 116 39 84c5-17 15-30 28-39M158 166c25-19 33-50 23-82-5-17-15-30-28-39" stroke-width="3"/><path d="M55 145l-17-5 4 17M165 145l17-5-4 17" stroke-width="3"/><circle cx="110" cy="91" r="35" stroke-width="3"/><path d="M92 130l-7 39 25-14 25 14-7-39" stroke-width="3"/><path d="M110 69l6.8 13.8 15.2 2.2-11 10.7 2.6 15.1-13.6-7.1-13.6 7.1 2.6-15.1-11-10.7 15.2-2.2z" fill="currentColor" stroke-width="1.5"/><path d="M67 58l7 10M53 76l10 6M47 98l11 1M153 58l-7 10M167 76l-10 6M173 98l-11 1M48 121l10-3M172 121l-10-3" stroke-width="3"/></g></svg></div>
+        <img class="cf-family-image" src="./assets/neiva-nuestra-familia-original.jpeg" alt="Neiva nuestra familia con el logo de la Alcaldía de Neiva">
       </header>
       <div class="cf-toolbar"><div class="cf-summary"><strong>25</strong><span>comercios finalistas</span></div>
         <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Busca un comercio..." autocomplete="off"></label>
