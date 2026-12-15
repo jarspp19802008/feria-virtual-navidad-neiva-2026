@@ -50,7 +50,7 @@
       <p class="cf-empty" hidden>No encontramos comercios con ese nombre. Prueba otra búsqueda.</p>
       <p class="cf-status" role="status" aria-live="polite"></p>
     </div>
-    <dialog class="cf-dialog" aria-labelledby="cf-dialog-title"><div class="cf-dialog-head"><div><span class="cf-dialog-kicker"></span><h3 id="cf-dialog-title"></h3></div><button type="button" class="cf-close" aria-label="Cerrar galería">×</button></div><div class="cf-dialog-gallery"></div></dialog>`;
+    <dialog class="cf-dialog" aria-labelledby="cf-dialog-title"><div class="cf-dialog-head"><div><span class="cf-dialog-kicker"></span><h3 id="cf-dialog-title"></h3></div><button type="button" class="cf-close" aria-label="Cerrar galería">×</button></div><div class="cf-dialog-gallery"></div></dialog><dialog class="cf-lightbox" aria-label="Fotografía ampliada"><img class="cf-lightbox-image" alt=""><span class="cf-lightbox-hint">Pulsa la imagen para cerrar</span></dialog>`;
   if (anchor.id === 'feria') anchor.before(section); else anchor.after(section);
 
   const grid = section.querySelector('.cf-grid');
@@ -62,6 +62,10 @@
   const dialogTitle = section.querySelector('#cf-dialog-title');
   const dialogKicker = section.querySelector('.cf-dialog-kicker');
   const dialogGallery = section.querySelector('.cf-dialog-gallery');
+  const lightbox = section.querySelector('.cf-lightbox');
+  const lightboxImage = section.querySelector('.cf-lightbox-image');
+  function openLightbox(url, alt) { lightboxImage.src = window.FeriaPhotos ? window.FeriaPhotos.full(url) : url; lightboxImage.alt = alt; lightbox.showModal(); }
+  function closeLightbox() { if (lightbox.open) lightbox.close(); lightboxImage.removeAttribute('src'); }
   const normalizeUrl = value => {
     try {
       const full = window.FeriaPhotos ? window.FeriaPhotos.full(String(value || '')) : String(value || '');
@@ -79,9 +83,9 @@
       const record = records.get(item) || {photos:[],category:''};
       const card = document.createElement('article'); card.className = 'cf-card'; card.setAttribute('role','listitem');
       const cover = document.createElement('div'); cover.className = 'cf-cover';
-      const badge = document.createElement('span'); badge.className = 'cf-badge'; badge.textContent = 'Finalista'; cover.append(badge);
+      const badge = document.createElement('span'); badge.className = 'cf-badge'; badge.textContent = 'TOP 25 · NEIVA 2026'; cover.append(badge);
       if (record.photos.length) {
-        const image = document.createElement('img'); image.src = window.FeriaPhotos ? window.FeriaPhotos.thumb(record.photos[0]) : record.photos[0]; image.alt = `Vitrina o mostrador de ${item.name}`; image.loading = 'lazy'; image.decoding = 'async';
+        const image = document.createElement('img'); image.src = window.FeriaPhotos ? window.FeriaPhotos.thumb(record.photos[0]) : record.photos[0]; image.alt = `Ampliar foto de ${item.name}`; image.loading = 'lazy'; image.decoding = 'async'; image.dataset.zoomPhoto = record.photos[0];
         image.addEventListener('error',()=>{cover.classList.add('cf-no-photo');image.remove();},{once:true}); cover.append(image);
         const photoCount = document.createElement('span'); photoCount.className = 'cf-photo-count'; photoCount.textContent = `${record.photos.length} ${record.photos.length===1?'foto':'fotos'}`; cover.append(photoCount);
       } else {
@@ -103,15 +107,18 @@
     dialogKicker.textContent = `Comercio finalista · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'}`;
     dialogGallery.replaceChildren();
     record.photos.forEach((url,index)=>{
-      const link = document.createElement('a'); link.href = url; link.target='_blank'; link.rel='noopener noreferrer'; link.className='cf-dialog-photo';
-      const image = document.createElement('img'); image.src = window.FeriaPhotos ? window.FeriaPhotos.thumb(url) : url; image.alt = `Foto ${index+1} de la propuesta de ${item.name}`; image.loading='lazy'; image.decoding='async';
+      const link = document.createElement('button'); link.type='button'; link.className='cf-dialog-photo'; link.setAttribute('aria-label',`Ampliar foto ${index+1} de ${item.name}`); link.dataset.zoomPhoto=url;
+      const image = document.createElement('img'); image.src = window.FeriaPhotos ? window.FeriaPhotos.thumb(url) : url; image.alt = `Ampliar foto ${index+1} de la propuesta de ${item.name}`; image.loading='lazy'; image.decoding='async';
       link.append(image); dialogGallery.append(link);
     });
     if (typeof dialog.showModal === 'function') dialog.showModal();
   }
   search.addEventListener('input',render);
-  grid.addEventListener('click',event=>{const button=event.target.closest('[data-finalist]');if(!button)return;const item=finalists.find(value=>value.name===button.dataset.finalist);if(item)renderPhotos(item);});
+  grid.addEventListener('click',event=>{const zoom=event.target.closest('[data-zoom-photo]');if(zoom){openLightbox(zoom.dataset.zoomPhoto,zoom.querySelector('img')?.alt||zoom.getAttribute('aria-label')||'Fotografía ampliada');return;}const button=event.target.closest('[data-finalist]');if(!button)return;const item=finalists.find(value=>value.name===button.dataset.finalist);if(item)renderPhotos(item);});
   section.querySelector('.cf-close').addEventListener('click',()=>dialog.close());
+  lightboxImage.addEventListener('click',closeLightbox);
+  lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
+  lightbox.addEventListener('cancel',event=>{event.preventDefault();closeLightbox();});
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 
   firebase.database().ref('approvedShops/_contestEntries').on('value',snapshot=>{
