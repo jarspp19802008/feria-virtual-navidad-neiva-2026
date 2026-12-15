@@ -5,34 +5,33 @@
   if (!anchor || !window.firebase || document.getElementById('contest-photo-ribbon')) return;
 
   const finalists = [
-    {group:1,name:'CASA ROLDAN',aliases:['JOSE LUIS ROLDAN']},
-    {group:1,name:'MOTO SPORT CONCESIONARIA SAS',aliases:['MOTO SPORT']},
-    {group:1,name:'PIÑATERÍA FESTY GLOBOS',aliases:['FESTY GLOBOS']},
-    {group:1,name:'ALCAVA CASUAL CLOTHE',aliases:['ALCAVA']},
-    {group:1,name:'RONIN COFFEE',aliases:['RONIN COFFEE ALTICO']},
-    {group:2,name:'MAURICIO CASTELLANOS ESTILISTA Y DISEÑADOR',aliases:['MAURICIO CASTELLANOS']},
-    {group:2,name:'SAMARA NOVIAS Y QUINCES',aliases:['SAMARA']},
-    {group:2,name:'ORTODONCIA PLUS',aliases:[]},
-    {group:2,name:'COMFAMILIAR HUILA',aliases:['COMFAMILIAR DEL HUILA']},
-    {group:2,name:'PIÑATERÍA FESTY PLOP',aliases:['FESTY PLOP']},
-    {group:3,name:'IA TECNOLOGY',aliases:['IA TECHNOLOGY']},
-    {group:3,name:'ENTRE LANA',aliases:[]},
-    {group:3,name:'BYM CELULARES Y ACCESORIOS',aliases:['BYM CELULARES']},
-    {group:3,name:'VALERIAMSTORE',aliases:['VALERIA M STORE']},
-    {group:3,name:'GANGAZO PAISA',aliases:[]},
-    {group:4,name:'MENTTA INSUMOS Y BISUTERÍA',aliases:['MENTTA INSUMOS Y BISUTERIA','MENTTA']},
-    {group:4,name:'GRACIA SHOES & LEATHER',aliases:['GRACIA']},
-    {group:4,name:'ALMACÉN BONJOUR',aliases:['ALMACEN BONJOUR']},
-    {group:4,name:'BLUE STORE BOYS',aliases:[]},
-    {group:4,name:'BLUE STORE MEN',aliases:[]},
-    {group:5,name:'MISTIK BEAUTY STORE',aliases:['MISTIK']},
-    {group:5,name:'ALMACÉN COSMOS 09',aliases:['ALMACEN COSMOS','COSMOS 09']},
-    {group:5,name:'DIVAS ALTA PELUQUERÍA & SPA',aliases:['DIVAS ALTA PELUQUERIA','DIVAS']},
-    {group:5,name:'AGROVETERINARIA LA MANADA',aliases:['LA MANADA']},
-    {group:5,name:'BISONTE & JEIBICI',aliases:['BISONTE JEIBICI']}
+    {name:'AGROVETERINARIA LA MANADA',aliases:['LA MANADA'],category:'Otros',address:'Calle 10 3 76'},
+    {name:'ALCAVA CASUAL CLOTHE',aliases:['ALCAVA'],category:'Moda',address:'Calle 10 4 60'},
+    {name:'MISTIK BEAUTY STORE',aliases:['MISTIK'],category:'Belleza',address:'Calle 10 5 118'},
+    {name:'COMFAMILIAR HUILA',aliases:['COMFAMILIAR DEL HUILA'],category:'Hogar',address:'Calle 11 5 63'},
+    {name:'PIÑATERÍA FESTY PLOP',aliases:['FESTY PLOP'],category:'Regalos',address:'Calle 11 5 79'},
+    {name:'SAMARA NOVIAS Y QUINCES',aliases:['SAMARA'],category:'Moda',address:'Calle 11 6 12'},
+    {name:'MAURICIO CASTELLANOS estilista y diseñador',aliases:['MAURICIO CASTELLANOS'],category:'Belleza',address:'Calle 14 2 10'},
+    {name:'MOTO SPORT CONCESIONARIA SAS',aliases:['MOTO SPORT'],category:'Otros',address:'Calle 4 6 44'},
+    {name:'PIÑATERÍA FESTY GLOBOS',aliases:['FESTY GLOBOS'],category:'Otros',address:'Calle 6 6 28'},
+    {name:'GUAPAS FASHION BOUTIQUE',aliases:['GUAPAS FASHION'],category:'Moda',address:'Calle 9 3 51'},
+    {name:'JOYAS EL DORADO JS',aliases:['JOYAS EL DORADO'],category:'Joyería y accesorios',address:'Calle 9 4 19 local 120'},
+    {name:'ALMACEN BONJOUR',aliases:['ALMACÉN BONJOUR'],category:'Calzado',address:'Calle 9 5 114'},
+    {name:'BLUE STORE BOYS',aliases:[],category:'Moda',address:'Calle 9 5 53'},
+    {name:'BLUE STORE MEN',aliases:[],category:'Moda',address:'Calle 9 5 69'},
+    {name:'TRENDY STORE NEIVA',aliases:['TRENDY STORE'],category:'Moda',address:'Calle 9 5 83'},
+    {name:'GRACIA SHOES & LEATHER',aliases:['GRACIA'],category:'Calzado',address:'Calle 9 5 84'},
+    {name:'MENTTA INSUMOS Y BISUTERIA',aliases:['MENTTA INSUMOS Y BISUTERÍA','MENTTA'],category:'Joyería y accesorios',address:'Calle 9 6 11'},
+    {name:'ZURIEL JOYAS',aliases:[],category:'Joyería y accesorios',address:'Calle 9 6 71'},
+    {name:'IA TECNOLOGY',aliases:['IA TECHNOLOGY'],category:'Tecnología',address:'Carrera 2 8 05 local 1281'},
+    {name:'ENTRE LANA',aliases:[],category:'Otros',address:'Carrera 3 9 05'},
+    {name:'ALMACEN COSMOS 09',aliases:['ALMACÉN COSMOS 09','ALMACEN COSMOS','COSMOS 09'],category:'Calzado',address:'Carrera 6 8 79'},
+    {name:'DIVAS ALTA PELUQUERIA & SPA',aliases:['DIVAS ALTA PELUQUERÍA & SPA','DIVAS ALTA PELUQUERIA','DIVAS'],category:'Belleza',address:'Carrera 6 9 53'},
+    {name:'ORTODONCIA PLUS',aliases:[],category:'Salud',address:'Carrera 7 14 78'},
+    {name:'RONIN COFFEE',aliases:['RONIN COFFEE ALTICO'],category:'Gastronomía',address:'Carrera 7 8 71'},
+    {name:'CASA ROLDAN',aliases:['JOSE LUIS ROLDAN'],category:'Moda',address:'Carrera 8 9 35'}
   ];
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
-  finalists.sort((a,b)=>normalize(a.name).localeCompare(normalize(b.name),'es'));
   const aliases = new Map();
   finalists.forEach(item => [item.name,...item.aliases].forEach(value => aliases.set(normalize(value),item)));
   const section = document.createElement('section');
@@ -42,15 +41,13 @@
   section.innerHTML = `
     <div class="cf-shell">
       <header class="cf-heading">
-        <div><p class="cf-eyebrow">El talento de nuestros comerciantes · Neiva 2026</p><h2 id="contest-ribbon-title">Conoce a los 25 finalistas</h2><p class="cf-description">Explora las vitrinas destacadas y abre cada ficha para ver todas las fotos de su participación.</p></div>
-        <a class="cf-all-link" href="./concurso.html">Ver todos los comercios del concurso <span aria-hidden="true">→</span></a>
+        <div class="cf-title-block"><p class="cf-eyebrow">Neiva · Talento local 2026</p><h2 id="contest-ribbon-title">25 vitrinas finalistas.<br><span>Una ciudad que inspira.</span></h2><p class="cf-description">Descubre las propuestas que llenan de creatividad las calles de Neiva. Explora cada comercio y sus fotografías.</p></div>
+        <a class="cf-all-link" href="./concurso.html">Conoce el concurso <span aria-hidden="true">→</span></a>
       </header>
-      <div class="cf-summary" aria-label="Resumen de finalistas"><span><strong>25</strong> comercios finalistas</span></div>
-      <div class="cf-controls">
-        <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Buscar comercio…" autocomplete="off"></label>
+      <div class="cf-toolbar"><div class="cf-summary"><strong>25</strong><span>comercios finalistas</span><i aria-hidden="true"></i><span>una sola galería</span></div>
+        <label class="cf-search"><span aria-hidden="true">⌕</span><span class="cf-sr-only">Buscar finalista</span><input type="search" placeholder="Busca un comercio..." autocomplete="off"></label>
       </div>
-      <p class="cf-count" aria-live="polite"></p>
-      <div class="cf-grid" role="list"></div>
+      <p class="cf-count" aria-live="polite"></p><div class="cf-grid" role="list"></div>
       <p class="cf-empty" hidden>No encontramos comercios con ese nombre. Prueba otra búsqueda.</p>
       <p class="cf-status" role="status" aria-live="polite"></p>
     </div>
@@ -89,16 +86,16 @@
         image.addEventListener('error',()=>{cover.classList.add('cf-no-photo');image.remove();},{once:true}); cover.append(image);
         const photoCount = document.createElement('span'); photoCount.className = 'cf-photo-count'; photoCount.textContent = `${record.photos.length} ${record.photos.length===1?'foto':'fotos'}`; cover.append(photoCount);
       } else {
-        cover.classList.add('cf-no-photo'); const pending = document.createElement('span'); pending.className = 'cf-photo-pending'; pending.textContent = 'Fotos en preparación'; cover.append(pending);
+        cover.classList.add('cf-no-photo'); const pending = document.createElement('span'); pending.className = 'cf-photo-pending'; pending.textContent = 'Fotografía del concurso'; cover.append(pending);
       }
       const body = document.createElement('div'); body.className = 'cf-card-body';
-      const meta = document.createElement('div'); meta.className = 'cf-card-meta'; meta.textContent = record.category || 'Comercio participante';
+      const meta = document.createElement('div'); meta.className = 'cf-card-meta'; meta.textContent = item.category || record.category || 'Comercio participante';
       const title = document.createElement('h3'); title.textContent = item.name;
       const action = document.createElement('button'); action.type = 'button'; action.className = 'cf-view'; action.dataset.finalist = item.name; action.disabled = !record.photos.length; action.textContent = record.photos.length ? `Ver galería · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'} →` : 'Fotos próximamente';
-      body.append(meta,title,action); card.append(cover,body); grid.append(card);
+      const location = document.createElement('p'); location.className='cf-address'; location.textContent = `📍 ${item.address}`; body.append(meta,title,location,action); card.append(cover,body); grid.append(card);
     });
     const photosReady = visible.filter(item=>(records.get(item)?.photos.length||0)>0).length;
-    count.textContent = query ? `${visible.length} de 25 finalistas · ${photosReady} con fotos` : `25 finalistas · ${photosReady} galerías disponibles`;
+    count.textContent = query ? `${visible.length} de 25 finalistas` : `Mostrando ${visible.length} finalistas · ${photosReady} galerías con fotografías`;
     empty.hidden = visible.length > 0;
   }
 
