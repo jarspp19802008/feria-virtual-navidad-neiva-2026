@@ -93,8 +93,7 @@
       const action = document.createElement('button'); action.type = 'button'; action.className = 'cf-view'; action.dataset.finalist = item.name; action.disabled = !record.photos.length; action.textContent = record.photos.length ? `Ver galería · ${record.photos.length} ${record.photos.length===1?'foto':'fotos'} →` : 'Fotos próximamente';
       const location = document.createElement('p'); location.className='cf-address'; location.textContent = `📍 ${item.address}`; body.append(meta,title,location,action); card.append(cover,body); grid.append(card);
     });
-    const photosReady = visible.filter(item=>(records.get(item)?.photos.length||0)>0).length;
-    count.textContent = query ? `${visible.length} finalistas` : `${photosReady} propuestas para descubrir`;
+    count.textContent = query ? `${visible.length} resultados` : '';
     empty.hidden = visible.length > 0;
   }
 
