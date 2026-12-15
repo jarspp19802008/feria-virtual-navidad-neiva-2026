@@ -37,7 +37,7 @@
   const section = document.createElement('section');
   section.id = 'contest-photo-ribbon';
   section.hidden = true;
-  section.setAttribute('aria-labelledby','contest-ribbon-title');
+  section.setAttribute('aria-label','Galería de los 25 finalistas');
   section.innerHTML = `
     <div class="cf-shell">
       <header class="cf-heading">
